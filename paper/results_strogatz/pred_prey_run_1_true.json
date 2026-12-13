@@ -1,0 +1,86 @@
+{
+  "experiment": "pred_prey_run_1",
+  "dataset": "pred_prey_SNR_20_0.csv",
+  "stage": "true",
+  "mcmc_step": null,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "(x * (_a0_ - (x + (y / (_a1_ + x)))))",
+    "y": "(y * ((x / (_b1_ + x)) - (_b0_ * y)))"
+  },
+  "system": [
+    "dx/dt = (x * (_a0_ - (x + (y / (_a1_ + x)))))",
+    "dy/dt = (y * ((x / (_b1_ + x)) - (_b0_ * y)))"
+  ],
+  "canonical": {
+    "x": "x*(c1-x-y/(c2+x))",
+    "y": "y*(-c1*y+x/(c2+x))"
+  },
+  "parameters": {
+    "x": {
+      "_a0_": 4.0272210461299185,
+      "_a1_": 0.9854715881282669
+    },
+    "y": {
+      "_b1_": 0.9743321787086294,
+      "_b0_": 0.07607910622457235
+    }
+  },
+  "x0": {
+    "x": 4.814496537229627,
+    "y": 11.618411793520492
+  },
+  "E": -74.02756971384564,
+  "EB": -123.34071376025832,
+  "EP": 49.31314404641269,
+  "BIC": -246.68142752051665,
+  "sse": {
+    "x": 1.4710955813145503,
+    "y": 7.750305843597289
+  },
+  "data": {
+    "n_points": 150,
+    "t_start": 0.0,
+    "t_end": 14.9
+  },
+  "settings": {
+    "system": "pred_prey",
+    "true_equations": [
+      "(x * (_a0_ - (x + (y / (_a1_ + x)))))",
+      "(y * ((x / (_b1_ + x)) - (_b0_ * y)))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  },
+  "E_step1": 1.4563202953845433
+}

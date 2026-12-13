@@ -1,0 +1,90 @@
+{
+  "experiment": "Lorentz_SNR_20_run_1",
+  "dataset": "lorentz_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 2821,
+  "variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "equations": {
+    "x": "(((_a5_ * x) + y) * _a3_)",
+    "y": "((_b2_ * (_b0_ + z)) * x)",
+    "z": "((y * x) + (_c4_ / (z ** _c3_)))"
+  },
+  "system": [
+    "dx/dt = (((_a5_ * x) + y) * _a3_)",
+    "dy/dt = ((_b2_ * (_b0_ + z)) * x)",
+    "dz/dt = ((y * x) + (_c4_ / (z ** _c3_)))"
+  ],
+  "canonical": {
+    "x": "c1*(c2*x+y)",
+    "y": "c1*x*(c2+z)",
+    "z": "c1/z**c2+x*y"
+  },
+  "parameters": {
+    "x": {
+      "_a5_": -1.0012419282256309,
+      "_a3_": 10.260677873818542
+    },
+    "y": {
+      "_b2_": -0.9445589694382553,
+      "_b0_": -27.13252053945096
+    },
+    "z": {
+      "_c4_": -1.5534702275205994,
+      "_c3_": -1.1742427038608705
+    }
+  },
+  "x0": {
+    "x": -8.358317141201224,
+    "y": 7.019871870893139,
+    "z": 27.16963550327972
+  },
+  "E": 801.6091267073626,
+  "EB": 750.7946736573392,
+  "EP": 50.81445305002346,
+  "BIC": 1501.5893473146784,
+  "sse": {
+    "x": 104.7611344313928,
+    "y": 152.47449951336552,
+    "z": 133.39069814825223
+  },
+  "data": {
+    "n_points": 200,
+    "t_start": 0.0,
+    "t_end": 1.99
+  },
+  "settings": {
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv3.np6.maxs50.2021-12-14 09:51:44.438445.dat",
+    "n_params": 6,
+    "smoothing": {
+      "savgol_window": 21,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.01,
+    "T_search": 2.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the three equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

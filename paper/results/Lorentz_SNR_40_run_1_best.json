@@ -1,0 +1,90 @@
+{
+  "experiment": "Lorentz_SNR_40_run_1",
+  "dataset": "lorentz_SNR_40_0.csv",
+  "stage": "step2",
+  "mcmc_step": 0,
+  "variables": [
+    "x",
+    "y",
+    "z"
+  ],
+  "equations": {
+    "x": "((x * _a5_) + (y * _a4_))",
+    "y": "((_b3_ * ((z + _b2_) * x)) + -(y))",
+    "z": "((x * y) + (z * _c5_))"
+  },
+  "system": [
+    "dx/dt = ((x * _a5_) + (y * _a4_))",
+    "dy/dt = ((_b3_ * ((z + _b2_) * x)) + -(y))",
+    "dz/dt = ((x * y) + (z * _c5_))"
+  ],
+  "canonical": {
+    "x": "c1*y+c2*x",
+    "y": "c1*x*(c2+z)-y",
+    "z": "c1*z+x*y"
+  },
+  "parameters": {
+    "x": {
+      "_a4_": 9.999779348098249,
+      "_a5_": -9.986073840551805
+    },
+    "y": {
+      "_b2_": -28.001753365214306,
+      "_b3_": -0.9989122692851159
+    },
+    "z": {
+      "_c5_": -2.66565392068128
+    }
+  },
+  "x0": {
+    "x": -7.998428553965388,
+    "y": 8.003649159063073,
+    "z": 27.00437455515011
+  },
+  "E": -1552.863128065723,
+  "EB": -1605.5758777279295,
+  "EP": 52.712749662206626,
+  "BIC": -3211.151755455859,
+  "sse": {
+    "x": 2.9162698591218446,
+    "y": 3.360812821596624,
+    "z": 3.6279944297723583
+  },
+  "data": {
+    "n_points": 500,
+    "t_start": 0.0,
+    "t_end": 4.99
+  },
+  "settings": {
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv3.np6.maxs50.2021-12-14 09:51:44.438445.dat",
+    "n_params": 6,
+    "smoothing": {
+      "savgol_window": 21,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.01,
+    "T_search": 2.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the three equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  },
+  "E_true": -1576.9285083017792
+}

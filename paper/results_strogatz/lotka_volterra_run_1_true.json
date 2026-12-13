@@ -1,0 +1,88 @@
+{
+  "experiment": "lotka_volterra_run_1",
+  "dataset": "lotka_volterra_SNR_20_0.csv",
+  "stage": "true",
+  "mcmc_step": null,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "((_a0_ * x) + ((_a1_ * (x * y)) + (_a2_ * (x ** 2))))",
+    "y": "((_b0_ * y) + ((_b1_ * (x * y)) + (_b2_ * (y ** 2))))"
+  },
+  "system": [
+    "dx/dt = ((_a0_ * x) + ((_a1_ * (x * y)) + (_a2_ * (x ** 2))))",
+    "dy/dt = ((_b0_ * y) + ((_b1_ * (x * y)) + (_b2_ * (y ** 2))))"
+  ],
+  "canonical": {
+    "x": "c1*x+c2*x*y+c3*x**2",
+    "y": "c1*y+c2*x*y+c3*y**2"
+  },
+  "parameters": {
+    "x": {
+      "_a0_": 3.108084024861833,
+      "_a1_": -2.0754566604734905,
+      "_a2_": -0.9318421434256776
+    },
+    "y": {
+      "_b0_": 1.9766246382215553,
+      "_b1_": -1.017193254369616,
+      "_b2_": -0.9872859472826494
+    }
+  },
+  "x0": {
+    "x": 1.0261358932149791,
+    "y": 3.010136909317867
+  },
+  "E": -462.6415292907832,
+  "EB": -530.0791927675004,
+  "EP": 67.43766347671723,
+  "BIC": -1060.158385535001,
+  "sse": {
+    "x": 0.02907681636978872,
+    "y": 0.018505255167307777
+  },
+  "data": {
+    "n_points": 100,
+    "t_start": 0.0,
+    "t_end": 9.9
+  },
+  "settings": {
+    "system": "lotka_volterra",
+    "true_equations": [
+      "((_a0_ * x) + ((_a1_ * (x * y)) + (_a2_ * pow2(x))))",
+      "((_b0_ * y) + ((_b1_ * (x * y)) + (_b2_ * pow2(y))))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 5.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  },
+  "E_step1": -187.83939921982028
+}

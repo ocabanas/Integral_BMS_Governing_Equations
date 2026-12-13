@@ -1,0 +1,84 @@
+{
+  "experiment": "pred_prey_run_1",
+  "dataset": "pred_prey_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 1337,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "(_a6_ * x)",
+    "y": "((y / ((x + _b3_) / y)) * _b4_)"
+  },
+  "system": [
+    "dx/dt = (_a6_ * x)",
+    "dy/dt = ((y / ((x + _b3_) / y)) * _b4_)"
+  ],
+  "canonical": {
+    "x": "c1*x",
+    "y": "c1*y**2/(c2+x)"
+  },
+  "parameters": {
+    "x": {
+      "_a6_": -1.9429341774422038
+    },
+    "y": {
+      "_b4_": -0.0469654045653822,
+      "_b3_": 0.6322123581299384
+    }
+  },
+  "x0": {
+    "x": 4.724194783408386,
+    "y": 11.807077903248972
+  },
+  "E": -9.534544433218073,
+  "EB": -35.603544749989126,
+  "EP": 26.069000316771053,
+  "BIC": -71.20708949997825,
+  "sse": {
+    "x": 0.8364368227121918,
+    "y": 2.668646327291893
+  },
+  "data": {
+    "n_points": 60,
+    "t_start": 0.0,
+    "t_end": 5.9
+  },
+  "settings": {
+    "system": "pred_prey",
+    "true_equations": [
+      "(x * (_a0_ - (x + (y / (_a1_ + x)))))",
+      "(y * ((x / (_b1_ + x)) - (_b0_ * y)))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

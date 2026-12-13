@@ -1,0 +1,84 @@
+{
+  "experiment": "glider_run_1",
+  "dataset": "glider_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 791,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "((_a4_ * (_a2_ * sin(y))) + ((_a4_ * x) * x))",
+    "y": "(x * _b0_)"
+  },
+  "system": [
+    "dx/dt = ((_a4_ * (_a2_ * sin(y))) + ((_a4_ * x) * x))",
+    "dy/dt = (x * _b0_)"
+  ],
+  "canonical": {
+    "x": "c1*c2*sin(y)+c2*x**2",
+    "y": "c1*x"
+  },
+  "parameters": {
+    "x": {
+      "_a2_": 18.95923455719784,
+      "_a4_": -0.04901023532468002
+    },
+    "y": {
+      "_b0_": 1.0324774580515301
+    }
+  },
+  "x0": {
+    "x": 5.603418641475669,
+    "y": 1.6403170169774448
+  },
+  "E": 114.09629361352034,
+  "EB": 78.68022135341783,
+  "EP": 35.41607226010252,
+  "BIC": 157.36044270683567,
+  "sse": {
+    "x": 1.4146247435639352,
+    "y": 78.97512444232895
+  },
+  "data": {
+    "n_points": 80,
+    "t_start": 0.0,
+    "t_end": 7.9
+  },
+  "settings": {
+    "system": "glider",
+    "true_equations": [
+      "((_a0_ * pow2(x)) - sin(y))",
+      "(x - (cos(y) / x))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 8.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

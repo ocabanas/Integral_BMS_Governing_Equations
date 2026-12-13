@@ -1,0 +1,85 @@
+{
+  "experiment": "bar_mag_run_1",
+  "dataset": "bar_mag_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 801,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "((x * _a7_) + _a1_)",
+    "y": "(sin((_b6_ * y)) * _b2_)"
+  },
+  "system": [
+    "dx/dt = ((x * _a7_) + _a1_)",
+    "dy/dt = (sin((_b6_ * y)) * _b2_)"
+  ],
+  "canonical": {
+    "x": "c1+c2*x",
+    "y": "c1*sin(c2*y)"
+  },
+  "parameters": {
+    "x": {
+      "_a1_": 2.949720756480778,
+      "_a7_": -0.4897754716270759
+    },
+    "y": {
+      "_b2_": -1.2221901204362047,
+      "_b6_": 0.9429949023595461
+    }
+  },
+  "x0": {
+    "x": 4.212942250225365,
+    "y": 4.76166127043395
+  },
+  "E": -175.55425408942813,
+  "EB": -201.45356606877104,
+  "EP": 25.89931197934291,
+  "BIC": -402.9071321375421,
+  "sse": {
+    "x": 0.12292037657000568,
+    "y": 0.07054193203385667
+  },
+  "data": {
+    "n_points": 60,
+    "t_start": 0.0,
+    "t_end": 5.9
+  },
+  "settings": {
+    "system": "bar_mag",
+    "true_equations": [
+      "((_a0_ * sin((x - y))) - sin(x))",
+      "((_b0_ * sin((y - x))) - sin(y))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 2
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

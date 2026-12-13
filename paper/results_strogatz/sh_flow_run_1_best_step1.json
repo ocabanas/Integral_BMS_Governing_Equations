@@ -1,0 +1,85 @@
+{
+  "experiment": "sh_flow_run_1",
+  "dataset": "sh_flow_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 782,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "((cos((x * _a4_)) * _a5_) ** 2)",
+    "y": "(sin((x * _b7_)) * _b1_)"
+  },
+  "system": [
+    "dx/dt = ((cos((x * _a4_)) * _a5_) ** 2)",
+    "dy/dt = (sin((x * _b7_)) * _b1_)"
+  ],
+  "canonical": {
+    "x": "c1**2*cos(c2*x)**2",
+    "y": "c1*sin(c2*x)"
+  },
+  "parameters": {
+    "x": {
+      "_a5_": 1.4200272352850438,
+      "_a4_": 1.0466591680965667
+    },
+    "y": {
+      "_b1_": 0.5642398893863417,
+      "_b7_": 2.1312810533324784
+    }
+  },
+  "x0": {
+    "x": -1.4294197727403557,
+    "y": -1.4869276259217405
+  },
+  "E": -121.39141648213206,
+  "EB": -155.79519375889342,
+  "EP": 34.40377727676136,
+  "BIC": -311.59038751778684,
+  "sse": {
+    "x": 1.3962155462421306,
+    "y": 0.27654383864490745
+  },
+  "data": {
+    "n_points": 80,
+    "t_start": 0.0,
+    "t_end": 7.9
+  },
+  "settings": {
+    "system": "sh_flow",
+    "true_equations": [
+      "(cos(x) / tan(y))",
+      "(sin(x) * (pow2(cos(y)) + (_b0_ * pow2(sin(y)))))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 8.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

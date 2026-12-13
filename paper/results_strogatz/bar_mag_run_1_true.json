@@ -1,0 +1,84 @@
+{
+  "experiment": "bar_mag_run_1",
+  "dataset": "bar_mag_SNR_20_0.csv",
+  "stage": "true",
+  "mcmc_step": null,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "((_a0_ * sin((x - y))) - sin(x))",
+    "y": "((_b0_ * sin((y - x))) - sin(y))"
+  },
+  "system": [
+    "dx/dt = ((_a0_ * sin((x - y))) - sin(x))",
+    "dy/dt = ((_b0_ * sin((y - x))) - sin(y))"
+  ],
+  "canonical": {
+    "x": "c1*sin(x-y)-sin(x)",
+    "y": "-c1*sin(x-y)-sin(y)"
+  },
+  "parameters": {
+    "x": {
+      "_a0_": 0.5039087303365754
+    },
+    "y": {
+      "_b0_": 0.49712752150229667
+    }
+  },
+  "x0": {
+    "x": 4.258325292383133,
+    "y": 4.75705669683071
+  },
+  "E": -504.5728613705734,
+  "EB": -554.1662265373693,
+  "EP": 49.593365166795955,
+  "BIC": -1108.3324530747386,
+  "sse": {
+    "x": 0.2315396149558835,
+    "y": 0.16850536672243127
+  },
+  "data": {
+    "n_points": 150,
+    "t_start": 0.0,
+    "t_end": 14.9
+  },
+  "settings": {
+    "system": "bar_mag",
+    "true_equations": [
+      "((_a0_ * sin((x - y))) - sin(x))",
+      "((_b0_ * sin((y - x))) - sin(y))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 2
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  },
+  "E_step1": -156.76762357525124
+}

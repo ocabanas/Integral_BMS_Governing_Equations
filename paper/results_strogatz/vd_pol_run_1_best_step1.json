@@ -1,0 +1,86 @@
+{
+  "experiment": "vd_pol_run_1",
+  "dataset": "vd_pol_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 1361,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "(_a6_ + (((_a1_ ** 2) * sin(x)) + ((y * _a0_) + ((-(_a0_) + _a5_) * x))))",
+    "y": "(_b0_ * x)"
+  },
+  "system": [
+    "dx/dt = (_a6_ + (((_a1_ ** 2) * sin(x)) + ((y * _a0_) + ((-(_a0_) + _a5_) * x))))",
+    "dy/dt = (_b0_ * x)"
+  ],
+  "canonical": {
+    "x": "c1*y+c2**2*sin(x)+c3+x*(-c1+c4)",
+    "y": "c1*x"
+  },
+  "parameters": {
+    "x": {
+      "_a1_": -4.509233043296297,
+      "_a0_": 9.791606840312346,
+      "_a5_": -7.239552059358452,
+      "_a6_": -0.024497554716236058
+    },
+    "y": {
+      "_b0_": -0.09719498636918349
+    }
+  },
+  "x0": {
+    "x": 0.37823171621639373,
+    "y": 0.2094568061742373
+  },
+  "E": -162.21908495993563,
+  "EB": -217.22240363549184,
+  "EP": 55.00331867555621,
+  "BIC": -434.4448072709837,
+  "sse": {
+    "x": 0.4582598693286528,
+    "y": 0.010174865849395143
+  },
+  "data": {
+    "n_points": 60,
+    "t_start": 0.0,
+    "t_end": 5.9
+  },
+  "settings": {
+    "system": "vd_pol",
+    "true_equations": [
+      "(_a0_ * (y + (_a1_ * (x - pow3(x)))))",
+      "(x * _b0_)"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}

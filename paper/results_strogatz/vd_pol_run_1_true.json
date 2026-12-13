@@ -1,0 +1,85 @@
+{
+  "experiment": "vd_pol_run_1",
+  "dataset": "vd_pol_SNR_20_0.csv",
+  "stage": "true",
+  "mcmc_step": null,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "(_a0_ * (y + (_a1_ * (x - (x ** 3)))))",
+    "y": "(x * _b0_)"
+  },
+  "system": [
+    "dx/dt = (_a0_ * (y + (_a1_ * (x - (x ** 3)))))",
+    "dy/dt = (x * _b0_)"
+  ],
+  "canonical": {
+    "x": "c1*(c2*(-x**3+x)+y)",
+    "y": "c1*x"
+  },
+  "parameters": {
+    "x": {
+      "_a0_": 9.332948913638539,
+      "_a1_": 0.3162327957436524
+    },
+    "y": {
+      "_b0_": -0.09918394279364205
+    }
+  },
+  "x0": {
+    "x": 0.3899048123511698,
+    "y": 0.2157997241942803
+  },
+  "E": -549.3122382336759,
+  "EB": -578.8261174742788,
+  "EP": 29.513879240602915,
+  "BIC": -1157.6522349485576,
+  "sse": {
+    "x": 1.1882541393947852,
+    "y": 0.02285741108006573
+  },
+  "data": {
+    "n_points": 150,
+    "t_start": 0.0,
+    "t_end": 14.9
+  },
+  "settings": {
+    "system": "vd_pol",
+    "true_equations": [
+      "(_a0_ * (y + (_a1_ * (x - pow3(x)))))",
+      "(x * _b0_)"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 6.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  },
+  "E_step1": -189.31624275194346
+}

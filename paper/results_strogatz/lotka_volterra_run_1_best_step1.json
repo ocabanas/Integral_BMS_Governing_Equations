@@ -1,0 +1,85 @@
+{
+  "experiment": "lotka_volterra_run_1",
+  "dataset": "lotka_volterra_SNR_20_0.csv",
+  "stage": "step1",
+  "mcmc_step": 702,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": {
+    "x": "(-((_a6_ + (_a7_ / y))) * x)",
+    "y": "((y * _b2_) * ((_b6_ + x) + y))"
+  },
+  "system": [
+    "dx/dt = (-((_a6_ + (_a7_ / y))) * x)",
+    "dy/dt = ((y * _b2_) * ((_b6_ + x) + y))"
+  ],
+  "canonical": {
+    "x": "x*(-c1-c2/y)",
+    "y": "c1*y*(c2+x+y)"
+  },
+  "parameters": {
+    "x": {
+      "_a6_": 8.14758206148918,
+      "_a7_": -13.433193298861884
+    },
+    "y": {
+      "_b6_": -1.9961132513560431,
+      "_b2_": -0.9990065031160545
+    }
+  },
+  "x0": {
+    "x": 1.0222079467263085,
+    "y": 3.0114640036461573
+  },
+  "E": -219.73812987660753,
+  "EB": -259.80577650971077,
+  "EP": 40.06764663310323,
+  "BIC": -519.6115530194215,
+  "sse": {
+    "x": 0.015412178402305052,
+    "y": 0.009120177393992977
+  },
+  "data": {
+    "n_points": 50,
+    "t_start": 0.0,
+    "t_end": 4.9
+  },
+  "settings": {
+    "system": "lotka_volterra",
+    "true_equations": [
+      "((_a0_ * x) + ((_a1_ * (x * y)) + (_a2_ * pow2(x))))",
+      "((_b0_ * y) + ((_b1_ * (x * y)) + (_b2_ * pow2(y))))"
+    ],
+    "ops": {
+      "sin": 1,
+      "cos": 1,
+      "exp": 1,
+      "pow2": 1,
+      "pow3": 1,
+      "-": 1,
+      "+": 2,
+      "*": 2,
+      "/": 2,
+      "**": 2
+    },
+    "prior_file": "final_prior_param_sq.named_equations.nv2.np8.2016-09-09 18:49:42.800618.dat",
+    "n_params": 8,
+    "smoothing": {
+      "savgol_window": 41,
+      "savgol_polyorder": 3
+    },
+    "dt": 0.1,
+    "T_search": 5.0,
+    "nsteps_step1": 3000,
+    "nsteps_step2": 2000,
+    "temperatures": {
+      "n": 68,
+      "min": 1.0,
+      "max": 77.4263682681127
+    },
+    "energy": "E = EB + EP; EB = BIC/2 summed over the equations (k = 2 + number of parameters of each equation, n = number of data points); EP = prior on the operator counts",
+    "integrator": "fixed-step 4th-order Runge-Kutta, one step per sample interval of the data time grid, from x0"
+  }
+}
