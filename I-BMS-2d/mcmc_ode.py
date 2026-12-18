@@ -1397,7 +1397,7 @@ class Tree:
 
         # Calculate the BIC
         parameters = set([p.value for p in self.ets[0] if p.value in self.parameters])
-        k = 1 + len(parameters)
+        k = 2 + len(parameters)
         BIC = 0.0
         for ds in self.x:
             n = len(self.x[ds])
@@ -1412,7 +1412,7 @@ class Tree:
             parameters = set(
                 [p.value for p in self.fy.ets[0] if p.value in self.fy.parameters]
             )
-            k = 1 + len(parameters)
+            k = 2 + len(parameters)
             for ds in self.x:
                 n = len(self.x[ds])
                 BIC += (k - n) * np.log(n) + n * (
